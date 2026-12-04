@@ -1,0 +1,27 @@
+{
+  "name": "movie-magic",
+  "version": "1.0.0",
+  "description": "JS Back End Workshop at Softuni",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ivailoblagovvv/Movie-Magic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ivailoblagovvv/Movie-Magic/issues"
+  },
+  "homepage": "https://github.com/ivailoblagovvv/Movie-Magic#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
