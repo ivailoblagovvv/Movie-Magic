@@ -1,7 +1,10 @@
 const router = require("express").Router();
 
+const movieServices = require("../service/movieService");
+
 router.get("/", (req, res) => {
-  res.render("home");
+  const movies = movieServices.getAll();
+  res.render("home", { movies });
 });
 
 router.get("/about", (req, res) => {
