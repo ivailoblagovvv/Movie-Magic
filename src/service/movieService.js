@@ -1,4 +1,4 @@
-movies = [
+const movies = [
   {
     _id: 1,
     title: "Jungle Cuise",
@@ -19,4 +19,10 @@ exports.getAll = () => {
 exports.create = (movieData) => {
   movieData._id = movies[movies.length - 1]._id + 1;
   movies.push(movieData);
+};
+
+exports.getOne = (movieId) => {
+  const movie = movies.find((movie) => movie._id == movieId);
+
+  return movie
 };
