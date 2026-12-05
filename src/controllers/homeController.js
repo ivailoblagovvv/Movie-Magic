@@ -12,8 +12,11 @@ router.get("/about", (req, res) => {
 });
 
 router.get("/search", (req, res) => {
-  const movies = movieServices.getAll();
-  res.render("search", { movies });
+  const { title, genre, year } = req.query;
+  
+  const movieResult = movieServices.search(title, genre, year);
+  
+  res.render("search", { movies: movieResult });
 });
 
 router.get("/404", (req, res) => {
