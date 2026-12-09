@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const { validate } = require("./Movie");
 
 const castSchema = new mongoose.Schema({
   name: {

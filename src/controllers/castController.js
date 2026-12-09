@@ -1,11 +1,15 @@
 const router = require("express").Router();
 
+const castService = require("../service/castService");
+
 router.get("/create", (req, res) => {
   res.render("cast/cast-create");
 });
 
-router.post("/create", (req, res) => {
+router.post("/create", async (req, res) => {
   const newCast = req.body;
+
+  await castService.create(newCast);
 
   res.redirect("/");
 });
