@@ -2,8 +2,8 @@ const router = require("express").Router();
 
 const movieServices = require("../service/movieService");
 
-router.get("/", (req, res) => {
-  const movies = movieServices.getAll();
+router.get("/", async (req, res) => {
+  const movies = await movieServices.getAll().lean();
   res.render("home", { movies });
 });
 
