@@ -13,9 +13,9 @@ router.get("/about", (req, res) => {
 
 router.get("/search", (req, res) => {
   const { title, genre, year } = req.query;
-  
+
   const movieResult = movieServices.search(title, genre, year);
-  
+
   res.render("search", { movies: movieResult });
 });
 
