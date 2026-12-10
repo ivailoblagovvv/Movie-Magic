@@ -29,3 +29,9 @@ exports.create = (movieData) => {
 exports.getOne = (movieId) => {
   return Movie.findById(movieId);
 };
+
+exports.attach = (movieId, castId) => {
+  //TODO validate castId if exist
+  //TODO validate if cast isi already added
+  return Movie.findByIdAndUpdate(movieId, { $push: { casts: castId } });
+};

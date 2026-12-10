@@ -1,6 +1,7 @@
 const router = require("express").Router();
 
 const movieService = require("../service/movieService");
+const castService = require("../service/castService");
 
 router.get("/create", (req, res) => {
   res.render("create");
@@ -30,7 +31,19 @@ router.get("/movies/:movieId", async (req, res) => {
 
 router.get("/movies/:movieId/attach", async (req, res) => {
   const movie = await movieService.getOne(req.params.movieId).lean();
-  res.render("movie/cast-attach", { ...movie });
+
+  const casts = await castService.getAll().lean();
+  //TODO : remole already added casts
+  res.render("movie/cast-attach", { ...movie, casts });
+});
+
+router.post("/movies/:movieId/attach", async (req, res) => {
+  const castId = req.body.cast;
+  const movieId = req.params.movieId;
+
+  await movieService.attach(movieId, castId);
+
+  res.redirect(`/movies/${movieId}/attach`);
 });
 
 module.exports = router;
