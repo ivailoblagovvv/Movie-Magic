@@ -23,6 +23,8 @@ router.get("/movies/:movieId", async (req, res) => {
   const movieId = req.params.movieId;
   const movie = await movieService.getOne(movieId).lean();
 
+  // const casts = await castService.getByIds(movie.casts).lean();
+
   // Not perfect, will use handlebars helpers !!
   movie.ratingStars = "&#x2605;".repeat(movie.rating);
 

@@ -38,7 +38,7 @@ const movieSchema = new mongoose.Schema({
   casts: [
     {
       type: mongoose.Types.ObjectId,
-      ref: "Casts"
+      ref: "Cast"
     }
   ]
 });
