@@ -26,6 +26,10 @@ exports.create = (movieData) => {
   return Movie.create(movieData);
 };
 
+exports.edit = (movieId, movieData) => {
+  return Movie.findByIdAndUpdate(movieId, movieData);
+};
+
 exports.getOne = (movieId) => {
   return Movie.findById(movieId).populate("casts");
 };
