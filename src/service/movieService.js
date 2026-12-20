@@ -35,3 +35,7 @@ exports.attach = (movieId, castId) => {
   //TODO validate if cast isi already added
   return Movie.findByIdAndUpdate(movieId, { $push: { casts: castId } });
 };
+
+exports.delete = (movieId) => {
+  return Movie.findByIdAndDelete(movieId);
+};
