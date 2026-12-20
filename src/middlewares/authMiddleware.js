@@ -15,6 +15,7 @@ exports.auth = async (req, res, next) => {
     const decodedToken = await verify(token, SECRET);
 
     req.user = decodedToken;
+    res.locals.isAuthenticated = true;
 
     next();
   } catch {
