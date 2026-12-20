@@ -2,8 +2,7 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { promisify } = require("util");
-
-const SECRET = "sda79a5sda67s49fg5a7h78a588h8a8hhh5";
+const { SECRET } = require("../config/config");
 
 exports.register = (userData) => {
   return User.create(userData);
